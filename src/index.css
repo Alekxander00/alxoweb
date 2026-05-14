@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap');
+
+:root {
+  /* ─── Shared Color Tokens ─── */
+  --blue-50:         #EFF6FF;
+  --blue-100:        #DBEAFE;
+  --blue-200:        #BFDBFE;
+  --blue-500:        #3B82F6;
+  --blue-600:        #2563EB;
+  --blue-700:        #1D4ED8;
+  --blue-900:        #1E3A8A;
+  --teal-50:         #F0FDFA;
+  --teal-100:        #CCFBF1;
+  --teal-600:        #0D9488;
+  --teal-700:        #0F766E;
+  --indigo-500:      #6366F1;
+  --indigo-600:      #4F46E5;
+
+  /* ─── Light Theme (Default) ─── */
+  --bg:              #EFF3FB;
+  --bg-alt:          #F8FAFF;
+  --surface:         #FFFFFF;
+  --surface-raised:  #FFFFFF;
+  --surface-glass:   rgba(255, 255, 255, 0.85);
+  --text-strong:     #0F172A;
+  --text:            #334155;
+  --text-muted:      #64748B;
+  --line:            rgba(15, 23, 42, 0.08);
+  --line-strong:     rgba(15, 23, 42, 0.15);
+  
+  --accent:          var(--blue-600);
+  --accent-light:    var(--blue-100);
+  --accent-dark:     var(--blue-700);
+  --accent-glow:     rgba(37, 99, 235, 0.25);
+  --accent2:         var(--teal-600);
+  --accent2-light:   var(--teal-100);
+
+  --shadow-soft:     0 4px 32px rgba(15, 23, 42, 0.06);
+  --shadow-mid:      0 8px 48px rgba(37, 99, 235, 0.12);
+  --shadow-card:     0 2px 16px rgba(15, 23, 42, 0.04);
+  
+  --pattern-color:    rgba(37, 99, 235, 0.05);
+
+  /* ─── Layout ─── */
+  --radius:      28px;
+  --radius-sm:   16px;
+  --radius-xs:   10px;
+
+  /* ─── Typography ─── */
+  --sans:   'Plus Jakarta Sans', sans-serif;
+  --serif:  'Newsreader', serif;
+}
+
+/* ─── Dark Theme ─── */
+[data-theme="dark"] {
+  --bg:              #0A0F1C;
+  --bg-alt:          #111827;
+  --surface:         #141E33;
+  --surface-raised:  #1A253E;
+  --surface-glass:   rgba(20, 30, 51, 0.75);
+  --text-strong:     #F8FAFC;
+  --text:            #CBD5E1;
+  --text-muted:      #94A3B8;
+  --line:            rgba(255, 255, 255, 0.1);
+  --line-strong:     rgba(255, 255, 255, 0.2);
+  
+  --accent:          var(--blue-500);
+  --accent-light:    rgba(59, 130, 246, 0.15);
+  --accent-dark:     var(--blue-400);
+  --accent-glow:     rgba(59, 130, 246, 0.35);
+  --accent2:         var(--teal-500);
+  --accent2-light:   rgba(20, 184, 166, 0.15);
+
+  --shadow-soft:     0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-mid:      0 12px 48px rgba(0, 0, 0, 0.5);
+  --shadow-card:     0 4px 20px rgba(0, 0, 0, 0.3);
+  
+  --pattern-color:    rgba(255, 255, 255, 0.03);
+}
+
+html {
+  scroll-behavior: smooth;
+  transition: background-color 1s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 60%, rgba(99, 102, 241, 0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(13, 148, 136, 0.05) 0%, transparent 55%);
+  transition: background-color 1.5s ease, color 0.5s ease;
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 60%, rgba(99, 102, 241, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(13, 148, 136, 0.10) 0%, transparent 55%);
+}
+
+/* Subtle dot grid overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--pattern-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+  transition: background-image 1s ease;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Global Font definitions */
+body {
+  font-family: var(--sans);
+  line-height: 1.6;
+  font-weight: 500;
+  color: var(--text);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
