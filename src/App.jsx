@@ -355,30 +355,34 @@ function App() {
         </section>
 
         {/* ABOUT US */}
-        <section id="nosotros" className="section split-layout edge-padding">
-          <div className="reveal-trigger">
-            <SectionHeader
-              eyebrow={siteContent.overview.eyebrow}
-              title={siteContent.overview.title}
-              description={siteContent.overview.description}
-            />
+        <section id="nosotros" className="section about-section edge-padding">
+          <div className="section-header-split about-header reveal-trigger">
+            <div>
+              <span className="eyebrow">{siteContent.overview.eyebrow}</span>
+              <h2>{siteContent.overview.title}</h2>
+            </div>
+            <div>
+              <p>{siteContent.overview.description}</p>
+            </div>
+          </div>
 
-            <div className="copy-block glass-panel hover-lift interactive-hover">
+          <div className="about-content-grid">
+            <div className="copy-block glass-panel hover-lift interactive-hover reveal-trigger">
               {siteContent.overview.paragraphs.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
             </div>
-          </div>
 
-          <div className="overview-panel reveal-trigger stagger-2">
-            <div className="pillar-grid">
-              {siteContent.overview.pillars.map((pillar, i) => (
-                <article key={pillar.title} className="pillar-card surface hover-lift interactive-hover fade-up" style={{ animationDelay: `${i * 100}ms` }}>
-                  <div className="icon-wrap gradient"><Icon name={pillar.icon} /></div>
-                  <h3>{pillar.title}</h3>
-                  <p>{pillar.description}</p>
-                </article>
-              ))}
+            <div className="overview-panel reveal-trigger stagger-2">
+              <div className="pillar-grid">
+                {siteContent.overview.pillars.map((pillar, i) => (
+                  <article key={pillar.title} className="pillar-card surface hover-lift interactive-hover fade-up" style={{ animationDelay: `${i * 100}ms` }}>
+                    <div className="icon-wrap gradient"><Icon name={pillar.icon} /></div>
+                    <h3>{pillar.title}</h3>
+                    <p>{pillar.description}</p>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -541,24 +545,13 @@ function App() {
 
         {/* CONTACT */}
         <section id="contacto" className="section contact-section premium-contact-bg reveal-trigger">
-          <div className="contact-copy">
-            <SectionHeader
-              eyebrow={siteContent.contactSection.eyebrow}
-              title={siteContent.contactSection.title}
-              description={siteContent.contactSection.description}
-            />
-
-            <div className="hero-actions mt-4">
-              <a
-                className="button button--primary interactive-hover"
-                href={`mailto:${siteContent.contact.email}?subject=${mailSubject}`}
-              >
-                Escribir por correo
-                <Icon name="arrow" />
-              </a>
-              <a className="button button--secondary dark interactive-hover" href={phoneHref(siteContent.contact.pbx)}>
-                Llamar a PBX
-              </a>
+          <div className="section-header-split contact-header">
+            <div>
+              <span className="eyebrow">{siteContent.contactSection.eyebrow}</span>
+              <h2>{siteContent.contactSection.title}</h2>
+            </div>
+            <div>
+              <p>{siteContent.contactSection.description}</p>
             </div>
           </div>
 
@@ -588,7 +581,7 @@ function App() {
               <div className="icon-wrap"><Icon name="mail" /></div>
               <div>
                 <h3>Correo</h3>
-                <a href={`mailto:${siteContent.contact.email}`}>
+                <a href={`mailto:${siteContent.contact.email}?subject=${mailSubject}`}>
                   {siteContent.contact.email}
                 </a>
                 <p className="text-sm mt-1 text-muted">{siteContent.contact.replyWindow}</p>
