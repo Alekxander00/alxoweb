@@ -120,14 +120,6 @@ function SectionHeader({ eyebrow, title, description, align = 'left' }) {
 }
 
 function ClientBadge({ client }) {
-  const initials = client.name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join('')
-    .toUpperCase()
-
   return client.logo ? (
     <img src={client.logo} alt={`${client.name} logo`} />
   ) : (
@@ -143,26 +135,10 @@ function phoneHref(value) {
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [showHeader, setShowHeader] = useState(true)
   const [activeTab, setActiveTab] = useState(0)
   const [currentHeroImage, setCurrentHeroImage] = useState(0)
-  const [themeMode, setThemeMode] = useState('light')
-  const [showHeader, setShowHeader] = useState(true)
   const lastScrollY = useRef(0)
-
-  // Hook: Smart Scroll Header
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY
-      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
-        setShowHeader(false) // Scrolling down
-      } else if (currentScrollY < lastScrollY.current) {
-        setShowHeader(true) // Scrolling up
-      }
-      lastScrollY.current = currentScrollY
-    }
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
 
   // Hook: Theme based on Hour (6 AM to 6 PM is Light, otherwise Dark)
   useEffect(() => {
@@ -170,7 +146,6 @@ function App() {
       const hour = new Date().getHours()
       const isDay = hour >= 6 && hour < 18
       const mode = isDay ? 'light' : 'dark'
-      setThemeMode(mode)
       document.documentElement.setAttribute('data-theme', mode)
     }
     checkTime()
@@ -211,6 +186,40 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    lastScrollY.current = window.scrollY
+
+    const handleHeaderVisibility = () => {
+      const currentScrollY = window.scrollY
+      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+        setShowHeader(false)
+      } else if (currentScrollY < lastScrollY.current || currentScrollY <= 100) {
+        setShowHeader(true)
+      }
+      lastScrollY.current = currentScrollY
+    }
+
+    window.addEventListener('scroll', handleHeaderVisibility, { passive: true })
+
+    return () => window.removeEventListener('scroll', handleHeaderVisibility)
+  }, [])
+
+  useEffect(() => {
+    if (!isMenuOpen) {
+      return undefined
+    }
+
+    const closeMenuOnResize = () => {
+      if (window.innerWidth > 1024) {
+        setIsMenuOpen(false)
+      }
+    }
+
+    window.addEventListener('resize', closeMenuOnResize)
+
+    return () => window.removeEventListener('resize', closeMenuOnResize)
+  }, [isMenuOpen])
+
   const mailSubject = encodeURIComponent('Solicitud de informacion Alxo Sistemas')
   const websiteHref = siteContent.contact.website.startsWith('http')
     ? siteContent.contact.website
@@ -218,7 +227,7 @@ function App() {
 
   return (
     <div className="page-shell">
-      <header className={`site-header edge-padding ${showHeader ? '' : 'header-hidden'}`}>
+      <header className={`site-header edge-padding ${showHeader || isMenuOpen ? '' : 'is-hidden'} ${isMenuOpen ? 'menu-open' : ''}`}>
         <a className="brand interactive-hover" href="#inicio" onClick={() => setIsMenuOpen(false)}>
           <span className="brand-mark">
             <img src={siteContent.brand.logo} alt={siteContent.brand.alt} />
@@ -234,10 +243,14 @@ function App() {
           className="menu-toggle interactive-hover"
           aria-expanded={isMenuOpen}
           aria-controls="site-navigation"
-          aria-label="Abrir menu"
+          aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
           onClick={() => setIsMenuOpen((current) => !current)}
         >
-          {isMenuOpen ? <Icon name="close" /> : <Icon name="menu" />}
+          <span className={`menu-toggle-box ${isMenuOpen ? 'is-open' : ''}`} aria-hidden="true">
+            <span className="menu-toggle-line" />
+            <span className="menu-toggle-line" />
+            <span className="menu-toggle-line" />
+          </span>
         </button>
 
         <nav
@@ -474,7 +487,7 @@ function App() {
           </div>
 
           <div className="workflow-grid mt-5">
-            {siteContent.workflow.map((item, index) => (
+            {siteContent.workflow.map((item) => (
               <article
                 key={item.title}
                 className="workflow-card surface hover-lift interactive-hover reveal-trigger"
@@ -489,15 +502,18 @@ function App() {
 
         {/* SERVICES */}
         <section id="servicios" className="section bg-slate edge-padding">
-          <SectionHeader
-            eyebrow={siteContent.servicesSection.eyebrow}
-            title={siteContent.servicesSection.title}
-            description={siteContent.servicesSection.description}
-            align="center"
-          />
+          <div className="section-header-split reveal-trigger">
+            <div>
+              <span className="eyebrow">{siteContent.servicesSection.eyebrow}</span>
+              <h2>{siteContent.servicesSection.title}</h2>
+            </div>
+            <div>
+              <p>{siteContent.servicesSection.description}</p>
+            </div>
+          </div>
 
           <div className="service-grid">
-            {siteContent.services.map((service, index) => (
+            {siteContent.services.map((service) => (
               <article
                 key={service.title}
                 className="service-card surface hover-lift interactive-hover reveal-trigger"
@@ -510,7 +526,7 @@ function App() {
           </div>
 
           <div className="reason-grid mt-5">
-            {siteContent.differentiators.map((item, index) => (
+            {siteContent.differentiators.map((item) => (
               <article
                 key={item.title}
                 className="reason-card reveal-trigger hover-lift interactive-hover surface-raised"
